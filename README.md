@@ -33,7 +33,7 @@ memory_allocator/
 
 ---
 
-## ⚙️ How It Works
+# How It Works
 
 # Allocation (`my_malloc`)
 1. Align requested size
