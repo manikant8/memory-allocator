@@ -14,7 +14,7 @@ typedef struct block {
 
 static block_t *free_list = NULL;
 
-/* Find free block */
+/* Find free block, using first fit strategy */
 block_t *find_free_block(size_t size) {
     block_t *curr = free_list;
     while (curr) {
@@ -31,7 +31,7 @@ block_t *request_space(size_t size) {
     block = sbrk(0);
 
     void *request = sbrk(size + BLOCK_SIZE);
-    if (request == (void*) -1)
+    if (request == (void*) -1) // sbrk returns (void*) -1, if fails to allocate memory
         return NULL;
 
     block->size = size;
@@ -75,8 +75,9 @@ void *my_malloc(size_t size) {
 
     block_t *block;
 
+    // initially heap is empty, so free_list will be NULL
     if (!free_list) {
-        block = request_space(size);
+        block = request_space(size);  // So, we have to request memory from OS
         if (!block)
             return NULL;
         free_list = block;
