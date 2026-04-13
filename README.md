@@ -1,4 +1,4 @@
-# Custom Memory Allocator in C
+# **Custom Memory Allocator from Scratch in C Using sbrk**
 
 # Overview
 This project implements a custom dynamic memory allocator in C, mimicking the behavior of standard `malloc` and `free`. It manages heap memory manually using `sbrk()` and maintains a free list for efficient allocation and deallocation.
